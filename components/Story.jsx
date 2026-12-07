@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { LOGO } from '@/lib/content';
 import { Arrow } from './Icons';
+import Loader from './Loader';
 
 function hasWebGL() {
   try {
@@ -12,15 +13,17 @@ function hasWebGL() {
 }
 
 export default function Story() {
-  const canvasRef = useRef(null), stageRef = useRef(null), storyRef = useRef(null), loaderRef = useRef(null);
+  const canvasRef = useRef(null), stageRef = useRef(null), storyRef = useRef(null);
 
   useEffect(() => {
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let dispose = () => {}, cancelled = false, heroDone = false, gsapCtx;
 
+    // scene ready -> tell the loader to finish its fill and lift away
+    const fireReady = () => { if (cancelled) return; window.__zsReady = true; dispatchEvent(new Event('zs:ready')); };
+    // the hero copy animates in as the loader lifts
     const fireHero = async () => {
       if (heroDone || cancelled) return; heroDone = true;
-      loaderRef.current?.classList.add('done');
       if (!RM) {
         const { gsap } = await import('gsap');
         if (cancelled) return;
@@ -28,11 +31,12 @@ export default function Story() {
       }
       setTimeout(() => document.getElementById('hl')?.classList.add('on'), 700);
     };
-    const fallback = setTimeout(fireHero, 6000);
+    addEventListener('zs:loader-out', fireHero);
+    const fallback = setTimeout(fireReady, 6000);
 
     if (!hasWebGL()) {
       document.documentElement.classList.add('no-gl');
-      fireHero();
+      fireReady();
     } else {
       // three.js is loaded on demand so the page shell paints first
       import('@/lib/storyScene').then(({ initStory }) => {
@@ -41,23 +45,21 @@ export default function Story() {
           dispose = initStory({
             canvas: canvasRef.current, stage: stageRef.current, story: storyRef.current,
             logoUrl: LOGO, fontFamily: getComputedStyle(document.body).fontFamily.split(',')[0],
-            reducedMotion: RM, onReady: fireHero,
+            reducedMotion: RM, onReady: fireReady,
           });
         } catch (e) {
           console.error(e);
           document.documentElement.classList.add('no-gl');
-          fireHero();
+          fireReady();
         }
       });
     }
-    return () => { cancelled = true; clearTimeout(fallback); gsapCtx?.revert(); dispose(); };
+    return () => { cancelled = true; clearTimeout(fallback); removeEventListener('zs:loader-out', fireHero); gsapCtx?.revert(); dispose(); };
   }, []);
 
   return (
     <>
-      <div className="loader" ref={loaderRef} aria-hidden="true">
-        <Image src={LOGO} alt="" width={900} height={356} priority sizes="220px" />
-      </div>
+      <Loader />
 
       <section id="story" ref={storyRef} aria-label="From our plant to your roof">
         <div className="stage" ref={stageRef}>

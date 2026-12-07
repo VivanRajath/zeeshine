@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "textures": "node scripts/build-textures.mjs"
+    "textures": "node scripts/build-textures.mjs",
+    "logo": "node scripts/build-logo-mono.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -18,5 +19,8 @@
   },
   "devDependencies": {
     "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

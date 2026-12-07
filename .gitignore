@@ -2,3 +2,7 @@ node_modules
 .next
 out
 .env*.local
+.vercel
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store

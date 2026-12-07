@@ -181,10 +181,50 @@ nav.main a::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 .no-gl #gl, .no-gl .rail, .no-gl .cap, .no-gl .scroll-cue { display: none }
 .no-gl .hero-ov, .no-gl .sky-copy { position: relative; opacity: 1; visibility: visible; transform: none; width: 100%; padding-bottom: 60px }
 
-.loader { position: fixed; inset: 0; z-index: 100; background: #fff; display: grid; place-items: center; transition: opacity .7s, visibility .7s }
-.loader.done { opacity: 0; visibility: hidden }
-.loader img { width: min(220px, 56vw); height: auto; animation: pulse 1.4s ease-in-out infinite }
-@keyframes pulse { 50% { opacity: .45 } }
+/* ---------- brand loader: red -> white wave -> colour logo ---------- */
+html.is-loading, html.is-loading body { overflow: hidden }
+.loader {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+  height: 100vh; height: 100lvh;
+  background:
+    radial-gradient(70% 55% at 50% 46%, rgba(255, 92, 120, .5), rgba(255, 92, 120, 0) 70%),
+    radial-gradient(130% 100% at 50% 50%, #F2053C 40%, #C3002F 100%);
+  transition: opacity .8s ease, visibility .8s;
+}
+.loader.out { opacity: 0; visibility: hidden }
+.loader.done { display: none }
+
+/* giant watermark marks cropped by the screen edges */
+.loader .mk { position: absolute; height: auto; opacity: 0; pointer-events: none; user-select: none; animation: mkIn 1.6s cubic-bezier(.2, .7, .2, 1) .1s forwards, mkDrift 9s ease-in-out 1.7s infinite alternate }
+.loader .mk-z { width: 58vw; left: -20vw; top: 50%; translate: 0 -50%; rotate: -6deg; --o: .08 }
+.loader .mk-roof { width: 160vw; right: -70vw; bottom: 6vh; rotate: -4deg; --o: .08 }
+@keyframes mkIn { from { opacity: 0; scale: 1.12 } to { opacity: var(--o); scale: 1 } }
+@keyframes mkDrift { to { transform: translate3d(1.5vw, -1.2vh, 0) } }
+
+/* centre logo (same box in both stages so the swap lines up exactly) */
+.ld-logo { position: relative; width: min(80vw, 480px); aspect-ratio: 1000 / 396; z-index: 1 }
+.ld-logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.ld-base { opacity: 0; filter: blur(16px); scale: 1.06; animation: ldFocus 1.1s cubic-bezier(.2, .7, .2, 1) .1s forwards }
+@keyframes ldFocus { to { opacity: .28; filter: blur(0); scale: 1 } }
+.ld-fill { clip-path: inset(100% 0 0 0); filter: drop-shadow(0 6px 22px rgba(120, 0, 25, .3)) }
+
+/* the white wave that floods the screen */
+.ld-flood { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #fff; clip-path: inset(100% 0 0 0) }
+.loader.out .ld-flood .ld-logo { transform: scale(.97); transition: transform .8s ease }
+
+.loader.quick .mk { animation-duration: .6s, 9s; animation-delay: 0s, .6s }
+.loader.quick .ld-base { animation-duration: .45s; animation-delay: 0s }
+
+@media (min-width: 760px) {
+  .ld-logo { width: min(46vw, 540px) }
+  .loader .mk-z { width: 30vw; left: -8vw }
+  .loader .mk-roof { width: 80vw; right: -28vw; bottom: 3vh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader { transition: opacity .35s }
+  .loader .mk { animation: none; opacity: var(--o) }
+  .ld-base { animation: none; opacity: .28; filter: none; scale: 1 }
+}
 
 /* ---------- marquee ---------- */
 .marquee { background: var(--red); color: #fff; overflow: hidden; white-space: nowrap; padding: 14px 0; font-stretch: 120%; font-weight: 800; font-size: clamp(1rem, 2vw, 1.6rem); letter-spacing: .02em }
@@ -456,7 +496,7 @@ footer { padding: 64px 0 calc(96px + var(--safe-b)) }
 .no-js .reveal { opacity: 1; transform: none }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee .t, .scroll-cue b, .loader img { animation: none }
+  .marquee .t, .scroll-cue b { animation: none }
   .reveal { opacity: 1; transform: none }
   * { scroll-behavior: auto !important }
 }
