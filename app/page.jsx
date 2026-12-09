@@ -6,6 +6,7 @@ import Estimator from '@/components/Estimator';
 import QuoteForm from '@/components/QuoteForm';
 import Motion from '@/components/Motion';
 import MobileBar from '@/components/MobileBar';
+import FooterTruck from '@/components/FooterTruck';
 import { Arrow, FeatureIcon, Mail, Phone, Pin } from '@/components/Icons';
 import { APPS, BULK_SPECS, EMAIL, FEATURES, LOGO, PERKS, PHONE, PHONE_LABEL, REVIEWS, SPECS, STEPS, SWATCH } from '@/lib/content';
 
@@ -155,14 +156,15 @@ export default function Page() {
         <div className="wrap">
           <div className="foot">
             <div>
-              <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="170px" />
               <p>Zeeshine colour coated sheets by Zeemium Industries, made for customer satisfaction through high quality products.</p>
             </div>
             <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#colours">Colours</a></li><li><a href="#features">Why Zeeshine</a></li><li><a href="#applications">Applications</a></li></ul></div>
             <div><h4>Products</h4><ul><li><a href="#colours">Colour Coated Roofing Sheets</a></li><li><a href="#quote">Chainlink Fencing</a></li><li><a href="#quote">Barbed Wire</a></li><li><a href="#quote">Concertina Wire</a></li></ul></div>
             <div><h4>Company</h4><ul><li><a href="#bulk">Bulk orders</a></li><li><a href="#quote">Installation</a></li><li><a href="#quote">Become a Partner</a></li><li><a href="#quote">Contact</a></li></ul></div>
           </div>
-          <div className="big-word" aria-hidden="true">ZEESHINE</div>
+        </div>
+        <FooterTruck />
+        <div className="wrap">
           <div className="legal"><span>© Zeemium Industries 2026. All rights reserved.</span><span>Terms of use · Privacy policy</span></div>
         </div>
       </footer>
