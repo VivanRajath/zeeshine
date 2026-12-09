@@ -45,6 +45,11 @@ export default function Loader() {
     const HOLD = RM ? 250 : repeat ? 250 : 650;         // ms the colour logo stays on white
 
     const html = document.documentElement;
+    // development only: ?zsp=… (pinned story position for checking the 3D scene) skips the loader
+    if (process.env.NODE_ENV !== 'production' && new URLSearchParams(location.search).has('zsp')) {
+      el.classList.add('out', 'done'); window.__zsLoaderOut = true; dispatchEvent(new Event('zs:loader-out'));
+      return;
+    }
     html.classList.add('is-loading');
     if (repeat) el.classList.add('quick');
 
