@@ -82,31 +82,6 @@ export default function Story() {
               <div className="scroll-cue"><b />Scroll to follow a delivery</div>
             </div>
 
-            <div className="ov cap" data-in=".115" data-out=".285">
-              <div className="n">01 — On the road</div>
-              <h2>Straight from our plant to your site.</h2>
-              <p>Every load leaves Zeemium Industries in Kaladhungi, Uttarakhand, packed and ready for bulk orders.</p>
-            </div>
-            <div className="ov cap right" data-in=".315" data-out=".52">
-              <div className="n">02 — Unloaded</div>
-              <h2>Doors open. Sheets down.</h2>
-              <p>The container opens at the back, the bundle comes off on site, and the truck heads out for the next delivery.</p>
-            </div>
-            <div className="ov cap" data-in=".585" data-out=".755">
-              <div className="n">03 — Installed</div>
-              <h2>Sheet by sheet, roof by roof.</h2>
-              <p>Trapezoidal profiles lock together and are screwed down along the ribs, so the roof stays tight in every season.</p>
-            </div>
-            <div className="ov cap right" data-in=".775" data-out=".835">
-              <div className="n">04 — The neighbourhood</div>
-              <h2>One roof becomes a town.</h2>
-              <p>Homes, warehouses and farm sheds across the hills, each in the colour its owner chose.</p>
-            </div>
-            <div className="ov cap" data-in=".845" data-out=".915">
-              <div className="n">05 — The monsoon</div>
-              <h2>Then the rain comes.</h2>
-              <p>Heavy rainfall, strong winds and extreme temperatures. Zeeshine roofs keep their strength and their colour.</p>
-            </div>
             <div className="ov sky-copy" data-in=".955" data-out="9">
               <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="(min-width: 760px) 300px, 58vw" />
               <span className="eyebrow">About Zeeshine</span>
@@ -119,9 +94,6 @@ export default function Story() {
               </div>
             </div>
 
-            <div className="rail" aria-hidden="true">
-              <em id="railN">00</em><span id="railT">The plant</span><span className="rbar"><i id="railBar" /></span>
-            </div>
           </div>
         </div>
         <span className="anchor" id="about" />
