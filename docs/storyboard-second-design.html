@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeeshine — second design storyboard</title>
+<style>
+  :root { --ink: #0A1A33; --muted: #5b6676; --line: #dfe3ea; --red: #E2183D; --blue: #1D4ED8; --ruby: #B3122E; --jade: #0F7B5F; --celes: #3B82C4; --pearl: #EDE8DC; --road: #2a2d33; --grass: #9fbf6a; --hill: #7c9a52; --rock: #8e8a7f; --sky: #cfe3f5 }
+  * { box-sizing: border-box }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f6f7f9 }
+  header { padding: 48px 20px 28px; max-width: 1100px; margin: auto }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 6px; letter-spacing: -.02em }
+  .sub { color: var(--muted); max-width: 46em; margin: 0 }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px }
+  main { max-width: 1100px; margin: auto; padding: 0 20px 80px }
+  .timeline { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin: 12px 0 34px; font-size: .7rem; font-weight: 700; color: #fff }
+  .timeline span { display: grid; place-items: center; white-space: nowrap; overflow: hidden; padding: 0 4px }
+  .frame { display: grid; grid-template-columns: 1fr; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 22px }
+  @media (min-width: 880px) { .frame { grid-template-columns: 1.25fr 1fr; padding: 22px } }
+  .frame svg { width: 100%; height: auto; display: block; border-radius: 12px; background: var(--sky) }
+  .num { font-size: .72rem; font-weight: 800; letter-spacing: .14em; color: var(--red); text-transform: uppercase }
+  .frame h2 { margin: 4px 0 10px; font-size: 1.35rem; letter-spacing: -.01em }
+  dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: .92rem }
+  dt { font-weight: 700; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; padding-top: 3px }
+  dd { margin: 0 }
+  .note { background: #fff7e6; border: 1px solid #f3d9a4; border-radius: 12px; padding: 14px 16px; font-size: .92rem }
+  section.box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 22px }
+  section.box h2 { margin-top: 0; font-size: 1.25rem }
+  section.box li { margin-bottom: 6px }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+</style>
+</head>
+<body>
+<header>
+  <div class="pill">Branch: second-design · Storyboard for review</div>
+  <h1>Zeeshine: "From our plant to the hills"</h1>
+  <p class="sub">A scroll-driven 3D story inspired by how unitedcarriers.com moves its truck: first a side view driving left to right, then the camera lifts to a top-down view of the road. Here the delivery leaves the Zeeshine plant, roofs the village it passes, meets the barbed-wire truck, and climbs a mountain road. Then the camera pulls back to show the whole roofed and fenced hillside before rising into the sky. The percentages are how far down the story section the visitor has scrolled.</p>
+</header>
+
+<main>
+  <div class="timeline" aria-label="Scroll timeline">
+    <span style="flex:8;background:#0A1A33">1 Plant</span>
+    <span style="flex:8;background:#24365a">2 Door</span>
+    <span style="flex:14;background:#E2183D">3 Drive out</span>
+    <span style="flex:10;background:#b3122e">4 Lift to top</span>
+    <span style="flex:15;background:#0F7B5F">5 Village roofs</span>
+    <span style="flex:10;background:#3B82C4">6 Wire truck joins</span>
+    <span style="flex:17;background:#7c9a52">7 Mountain road</span>
+    <span style="flex:10;background:#5b6676">8 Pull back</span>
+    <span style="flex:8;background:#9cc3e6;color:#0A1A33">9 Sky</span>
+  </div>
+
+  <!-- 1 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Side view of the Zeeshine plant with closed roller door, hills behind">
+      <path d="M0 210 L90 150 L170 190 L260 120 L360 185 L450 135 L540 180 L640 140 L640 360 L0 360Z" fill="#b9cfa0"/>
+      <rect x="0" y="262" width="640" height="98" fill="var(--grass)"/>
+      <rect x="0" y="286" width="640" height="34" fill="var(--road)"/>
+      <g stroke="#fff" stroke-width="3" stroke-dasharray="22 18"><line x1="0" y1="303" x2="640" y2="303"/></g>
+      <rect x="250" y="150" width="330" height="112" fill="#1D4ED8"/>
+      <polygon points="240,150 415,108 590,150" fill="#E2183D"/>
+      <rect x="300" y="184" width="130" height="78" fill="#cfd5dd" stroke="#8a94a3" stroke-width="2"/>
+      <g stroke="#8a94a3" stroke-width="2"><line x1="300" y1="196" x2="430" y2="196"/><line x1="300" y1="208" x2="430" y2="208"/><line x1="300" y1="220" x2="430" y2="220"/><line x1="300" y1="232" x2="430" y2="232"/><line x1="300" y1="244" x2="430" y2="244"/></g>
+      <rect x="455" y="168" width="104" height="34" rx="4" fill="#fff"/><text x="507" y="191" text-anchor="middle" font-weight="900" font-size="17" fill="#E2183D">ZEESHINE</text>
+      <text x="28" y="70" font-size="26" font-weight="900" fill="#0A1A33">Roofs that shine</text>
+      <text x="28" y="100" font-size="26" font-weight="900" fill="#0A1A33">through every season.</text>
+      <text x="28" y="126" font-size="12" fill="#5b6676">Hero headline + 2 buttons (as today)</text>
+    </svg>
+    <div>
+      <div class="num">Scene 1 · 0–8%</div>
+      <h2>The plant at dawn</h2>
+      <dl>
+        <dt>Camera</dt><dd>Low side view, level with the road, looking straight at the plant's front. It doesn't move yet.</dd>
+        <dt>Action</dt><dd>The Zeeshine plant with its branded sign and a closed roller-shutter door, and the hills of the region behind it. Soft morning light.</dd>
+        <dt>On screen</dt><dd>The hero headline and buttons, as on the current site. They fade out as the visitor starts scrolling.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Roller door half open, truck headlights visible inside">
+      <path d="M0 210 L90 150 L170 190 L260 120 L360 185 L450 135 L540 180 L640 140 L640 360 L0 360Z" fill="#b9cfa0"/>
+      <rect x="0" y="262" width="640" height="98" fill="var(--grass)"/>
+      <rect x="0" y="286" width="640" height="34" fill="var(--road)"/>
+      <g stroke="#fff" stroke-width="3" stroke-dasharray="22 18"><line x1="0" y1="303" x2="640" y2="303"/></g>
+      <rect x="250" y="150" width="330" height="112" fill="#1D4ED8"/>
+      <polygon points="240,150 415,108 590,150" fill="#E2183D"/>
+      <rect x="300" y="184" width="130" height="78" fill="#20242b"/>
+      <rect x="300" y="184" width="130" height="30" fill="#cfd5dd" stroke="#8a94a3" stroke-width="2"/>
+      <rect x="318" y="222" width="96" height="40" rx="4" fill="#E2183D"/>
+      <circle cx="330" cy="248" r="6" fill="#fff6c2"/><circle cx="402" cy="248" r="6" fill="#fff6c2"/>
+      <path d="M330 248 L250 300 L300 300Z M402 248 L470 300 L430 300Z" fill="#fff6c2" opacity=".35"/>
+      <path d="M365 170 v-14 m-8 8 l8 -8 l8 8" stroke="#0A1A33" stroke-width="3" fill="none"/>
+      <rect x="455" y="168" width="104" height="34" rx="4" fill="#fff"/><text x="507" y="191" text-anchor="middle" font-weight="900" font-size="17" fill="#E2183D">ZEESHINE</text>
+    </svg>
+    <div>
+      <div class="num">Scene 2 · 8–16%</div>
+      <h2>The door rolls up</h2>
+      <dl>
+        <dt>Camera</dt><dd>Same side view, pushing in slightly towards the door.</dd>
+        <dt>Action</dt><dd>As the visitor scrolls, the roller shutter rolls up. Inside the bay, the loaded Zeeshine truck's headlights switch on.</dd>
+        <dt>On screen</dt><dd>Nothing. The scene speaks for itself.</dd>
+        <dt>Detail</dt><dd>The shutter's rolling up is tied directly to scrolling, so scrolling back closes it again.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Side view: long Zeeshine truck driving left to right along the road, hills scrolling behind">
+      <path d="M0 200 L110 140 L210 185 L300 125 L400 180 L500 128 L640 170 L640 360 L0 360Z" fill="#b9cfa0"/>
+      <rect x="0" y="262" width="640" height="98" fill="var(--grass)"/>
+      <rect x="0" y="286" width="640" height="34" fill="var(--road)"/>
+      <g stroke="#fff" stroke-width="3" stroke-dasharray="22 18"><line x1="0" y1="303" x2="640" y2="303"/></g>
+      <rect x="20" y="168" width="70" height="94" fill="#1D4ED8" opacity=".85"/>
+      <rect x="150" y="186" width="290" height="80" fill="#f4f5f7" stroke="#b6bdc8" stroke-width="2"/>
+      <text x="295" y="230" text-anchor="middle" font-weight="900" font-size="30" fill="#E2183D">ZEESHINE</text>
+      <text x="295" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">COLOUR COATED ROOFING SHEETS</text>
+      <path d="M440 200 h48 q22 0 26 26 v40 h-74z" fill="#E2183D"/>
+      <rect x="452" y="206" width="30" height="22" fill="#20242b"/>
+      <g fill="#222"><circle cx="200" cy="270" r="14"/><circle cx="236" cy="270" r="14"/><circle cx="480" cy="270" r="14"/></g>
+      <g fill="#aaa"><circle cx="200" cy="270" r="5"/><circle cx="236" cy="270" r="5"/><circle cx="480" cy="270" r="5"/></g>
+      <path d="M560 228 h50 m-14 -10 l14 10 l-14 10" stroke="#0A1A33" stroke-width="3" fill="none"/>
+      <text x="24" y="36" font-size="13" font-weight="800" fill="#0A1A33" font-family="monospace">42 KM/H</text>
+    </svg>
+    <div>
+      <div class="num">Scene 3 · 16–30%</div>
+      <h2>Out of the gate, left to right</h2>
+      <dl>
+        <dt>Camera</dt><dd>Side view. Like unitedcarriers.com, the truck stays near the middle of the screen while the road, trees and hills slide past behind it, so it feels like driving.</dd>
+        <dt>Action</dt><dd>The long Zeeshine truck from the new footer, with the big side logo, drives out of the plant to the right. Its wheels turn with the scroll.</dd>
+        <dt>On screen</dt><dd><b>Optional:</b> a small speed readout in the corner, like their "KM/H" counter. It rises as the visitor scrolls faster.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Camera arcing upward from side view to top view, with arrow">
+      <rect width="640" height="360" fill="var(--grass)"/>
+      <path d="M0 230 C160 230 220 210 320 170 C420 130 500 120 640 120" stroke="var(--road)" stroke-width="44" fill="none"/>
+      <path d="M0 230 C160 230 220 210 320 170 C420 130 500 120 640 120" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" fill="none"/>
+      <g transform="translate(300 176) rotate(-22)"><rect x="-70" y="-14" width="104" height="28" fill="#f4f5f7" stroke="#b6bdc8" stroke-width="2"/><rect x="36" y="-13" width="28" height="26" rx="3" fill="#E2183D"/><text x="-18" y="5" text-anchor="middle" font-weight="900" font-size="13" fill="#E2183D">ZEESHINE</text></g>
+      <path d="M70 320 C80 200 160 110 280 70" stroke="#0A1A33" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+      <path d="M268 62 l14 8 l-12 10" stroke="#0A1A33" stroke-width="3" fill="none"/>
+      <g transform="translate(60 322)"><rect x="-16" y="-10" width="32" height="20" rx="4" fill="#0A1A33"/><circle r="6" fill="#9cc3e6"/></g>
+      <g transform="translate(296 62)"><rect x="-16" y="-10" width="32" height="20" rx="4" fill="#0A1A33"/><circle r="6" fill="#9cc3e6"/></g>
+      <text x="96" y="250" font-size="12" font-weight="700" fill="#0A1A33">camera lifts and tilts down</text>
+    </svg>
+    <div>
+      <div class="num">Scene 4 · 30–40%</div>
+      <h2>Lift to the top view</h2>
+      <dl>
+        <dt>Camera</dt><dd>Sweeps up and over in one smooth arc, from side-on to looking straight down, the same move as on unitedcarriers.com.</dd>
+        <dt>Action</dt><dd>The road starts to bend, and the truck follows the curve.</dd>
+        <dt>On screen</dt><dd>Nothing.</dd>
+        <dt>Detail</dt><dd>From above, the visitor sees the container's <b>roof</b>, so the Zeeshine logo is painted on top of the container too.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Top view: truck on a road passing houses; roofs behind it have turned into Zeeshine colour sheets with logo">
+      <rect width="640" height="360" fill="var(--grass)"/>
+      <rect x="0" y="160" width="640" height="46" fill="var(--road)"/>
+      <line x1="0" y1="183" x2="640" y2="183" stroke="#fff" stroke-width="3" stroke-dasharray="16 14"/>
+      <!-- roofs already done (behind the truck, left) -->
+      <g font-weight="900" font-size="9" text-anchor="middle">
+        <rect x="30" y="70" width="80" height="62" fill="var(--ruby)"/><line x1="30" y1="101" x2="110" y2="101" stroke="#00000033" stroke-width="2"/><text x="70" y="90" fill="#fff">ZEESHINE</text>
+        <rect x="140" y="80" width="70" height="56" fill="var(--jade)"/><line x1="140" y1="108" x2="210" y2="108" stroke="#00000033" stroke-width="2"/><text x="175" y="98" fill="#fff">ZEESHINE</text>
+        <rect x="60" y="232" width="78" height="60" fill="var(--celes)"/><line x1="60" y1="262" x2="138" y2="262" stroke="#00000033" stroke-width="2"/><text x="99" y="252" fill="#fff">ZEESHINE</text>
+        <rect x="180" y="236" width="70" height="56" fill="var(--pearl)"/><line x1="180" y1="264" x2="250" y2="264" stroke="#00000022" stroke-width="2"/><text x="215" y="256" fill="#E2183D">ZEESHINE</text>
+      </g>
+      <!-- roofs not yet done (ahead, right): old rusty grey -->
+      <g fill="#9a8f84"><rect x="420" y="76" width="76" height="58"/><rect x="530" y="82" width="70" height="54"/><rect x="430" y="236" width="74" height="58"/><rect x="540" y="232" width="70" height="60"/></g>
+      <g stroke="#6f655b" stroke-width="2"><line x1="420" y1="105" x2="496" y2="105"/><line x1="530" y1="109" x2="600" y2="109"/><line x1="430" y1="265" x2="504" y2="265"/><line x1="540" y1="262" x2="610" y2="262"/></g>
+      <!-- house mid-change -->
+      <rect x="300" y="78" width="74" height="58" fill="#9a8f84"/><rect x="300" y="78" width="40" height="58" fill="var(--ruby)"/>
+      <path d="M346 70 v-16 m-6 6 l6 -6 l6 6" stroke="#0A1A33" stroke-width="2" fill="none"/>
+      <!-- truck top -->
+      <g transform="translate(330 183)"><rect x="-80" y="-15" width="118" height="30" fill="#f4f5f7" stroke="#b6bdc8" stroke-width="2"/><rect x="40" y="-14" width="30" height="28" rx="3" fill="#E2183D"/><text x="-21" y="5" text-anchor="middle" font-weight="900" font-size="14" fill="#E2183D">ZEESHINE</text></g>
+    </svg>
+    <div>
+      <div class="num">Scene 5 · 40–55%</div>
+      <h2>Every roof it passes turns Zeeshine</h2>
+      <dl>
+        <dt>Camera</dt><dd>Top-down, following the truck through a village on the plains.</dd>
+        <dt>Action</dt><dd>Houses ahead of the truck have old, rusty grey roofs. As the truck passes, each roof is re-sheeted in a Zeeshine colour (Ruby, Jade, Celestial or Pearl) with the logo visible from above. The sheets slide on quickly, side by side.</dd>
+        <dt>On screen</dt><dd>Nothing, or one short line such as "4 colours. Every roof." Your call.</dd>
+        <dt>Detail</dt><dd>Scrolling back up turns the roofs back to rusty grey. The effect is a before-and-after of the product.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Top view junction: second truck carrying barbed wire coils merges from a side road behind the Zeeshine truck">
+      <rect width="640" height="360" fill="var(--grass)"/>
+      <rect x="0" y="150" width="640" height="46" fill="var(--road)"/>
+      <line x1="0" y1="173" x2="640" y2="173" stroke="#fff" stroke-width="3" stroke-dasharray="16 14"/>
+      <path d="M200 360 C200 260 220 196 280 175" stroke="var(--road)" stroke-width="44" fill="none"/>
+      <g transform="translate(470 173)"><rect x="-80" y="-15" width="118" height="30" fill="#f4f5f7" stroke="#b6bdc8" stroke-width="2"/><rect x="40" y="-14" width="30" height="28" rx="3" fill="#E2183D"/><text x="-21" y="5" text-anchor="middle" font-weight="900" font-size="14" fill="#E2183D">ZEESHINE</text></g>
+      <g transform="translate(214 262) rotate(-62)">
+        <rect x="-62" y="-15" width="96" height="30" fill="#5b6676"/>
+        <g fill="none" stroke="#c9ced6" stroke-width="2.5"><circle cx="-46" cy="0" r="10"/><circle cx="-24" cy="0" r="10"/><circle cx="-2" cy="0" r="10"/><circle cx="20" cy="0" r="10"/></g>
+        <rect x="36" y="-14" width="28" height="28" rx="3" fill="#1D4ED8"/>
+      </g>
+      <path d="M262 300 C250 250 262 214 300 196" stroke="#0A1A33" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+      <rect x="40" y="40" width="190" height="56" rx="10" fill="#fff"/>
+      <text x="56" y="64" font-size="13" font-weight="800" fill="#0A1A33">Barbed-wire truck</text>
+      <text x="56" y="83" font-size="11" fill="#5b6676">coils + Zeeshine tags, blue cab</text>
+    </svg>
+    <div>
+      <div class="num">Scene 6 · 55–65%</div>
+      <h2>The barbed-wire truck joins</h2>
+      <dl>
+        <dt>Camera</dt><dd>Top-down, pulling back a little so the junction fits on screen.</dd>
+        <dt>Action</dt><dd>A second truck comes up a side road and merges in behind the sheet truck. It's a flatbed stacked with barbed-wire coils, with a Zeeshine tag on each coil and Zeeshine branding on the cab roof. It has a blue cab, so the two trucks are easy to tell apart.</dd>
+        <dt>On screen</dt><dd>Optional short line: "Barbed wire, chainlink and concertina, from the same plant."</dd>
+        <dt>Detail</dt><dd>For a moment the camera dips toward the flatbed, so the coils and their Zeeshine tags read clearly.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Three-quarter view of a mountain with a road spiralling up it; two trucks climbing; barbed-wire fences and Zeeshine-roofed houses on terraces">
+      <rect width="640" height="360" fill="var(--sky)"/>
+      <path d="M40 330 L250 70 Q320 20 390 70 L600 330Z" fill="var(--hill)"/>
+      <path d="M250 70 Q320 20 390 70 L360 92 Q320 70 280 92Z" fill="#a9a395"/>
+      <path d="M110 300 C250 315 470 300 520 270 C470 240 220 252 180 224 C230 196 420 204 450 176 C410 150 260 160 240 136 C280 116 360 122 372 102" stroke="var(--road)" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M110 300 C250 315 470 300 520 270 C470 240 220 252 180 224 C230 196 420 204 450 176 C410 150 260 160 240 136 C280 116 360 122 372 102" stroke="#fff" stroke-width="1.5" stroke-dasharray="7 7" fill="none"/>
+      <g stroke="#3a3f47" stroke-width="1.5"><path d="M130 318 h360" stroke-dasharray="2 3"/><path d="M200 238 h250" stroke-dasharray="2 3"/><path d="M262 148 h170" stroke-dasharray="2 3"/></g>
+      <g><rect x="436" y="278" width="34" height="11" fill="#f4f5f7"/><rect x="470" y="278" width="9" height="11" fill="#E2183D"/><rect x="392" y="281" width="30" height="10" fill="#5b6676"/><rect x="422" y="281" width="8" height="10" fill="#1D4ED8"/></g>
+      <g><rect x="330" y="200" width="26" height="18" fill="var(--ruby)"/><rect x="370" y="208" width="22" height="16" fill="var(--jade)"/><rect x="266" y="168" width="22" height="16" fill="var(--celes)"/><rect x="300" y="116" width="20" height="14" fill="var(--pearl)"/><rect x="170" y="268" width="26" height="18" fill="var(--ruby)"/><rect x="520" y="300" width="26" height="18" fill="var(--jade)"/></g>
+      <path d="M560 90 C520 70 470 70 440 92" stroke="#0A1A33" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/><path d="M448 82 l-9 10 l13 3" stroke="#0A1A33" stroke-width="2.5" fill="none"/>
+      <text x="470" y="60" font-size="12" font-weight="700" fill="#0A1A33">camera circles + pulls back</text>
+    </svg>
+    <div>
+      <div class="num">Scene 7 · 65–82%</div>
+      <h2>Up the mountain road together</h2>
+      <dl>
+        <dt>Camera</dt><dd>Leaves the straight top-down view and slowly circles the mountain, pulling back a little with every scroll.</dd>
+        <dt>Action</dt><dd>Both trucks climb a hairpin road that winds around a hill, like a hill road in your region. Along the way:</dd>
+        <dd style="grid-column:2"><ul style="margin:0;padding-left:18px"><li>houses on the terraces already have Zeeshine roofs in all four colours;</li><li>fields and the road edge are fenced with Zeeshine barbed wire, with small logo tags on the posts.</li></ul></dd>
+        <dt>On screen</dt><dd>Nothing.</dd>
+        <dt>Detail</dt><dd>The road goes all the way around the mountain, so the trucks pass in front, disappear behind the peak and come back round.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Top-down wide view of the whole mountain: spiral road, colourful Zeeshine roofs on terraces, fenced fields, two tiny trucks">
+      <rect width="640" height="360" fill="#a9c57c"/>
+      <circle cx="320" cy="180" r="150" fill="var(--hill)"/><circle cx="320" cy="180" r="100" fill="#6e8a47"/><circle cx="320" cy="180" r="52" fill="#8e8a7f"/><circle cx="320" cy="180" r="20" fill="#c9c5b8"/>
+      <path d="M150 300 C120 210 190 60 320 50 C450 40 520 160 460 250 C400 330 250 310 220 230 C190 150 280 100 340 110 C410 122 420 200 370 230 C330 254 290 220 300 190" stroke="var(--road)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g><rect x="200" y="120" width="18" height="14" fill="var(--ruby)"/><rect x="430" y="110" width="18" height="14" fill="var(--jade)"/><rect x="460" y="200" width="16" height="13" fill="var(--celes)"/><rect x="240" y="250" width="18" height="14" fill="var(--pearl)"/><rect x="380" y="270" width="18" height="14" fill="var(--ruby)"/><rect x="170" y="200" width="16" height="13" fill="var(--celes)"/><rect x="300" y="80" width="16" height="12" fill="var(--jade)"/><rect x="350" y="150" width="14" height="11" fill="var(--pearl)"/></g>
+      <g fill="none" stroke="#2c3138" stroke-width="1.2" stroke-dasharray="2 2"><rect x="40" y="40" width="110" height="80"/><rect x="500" y="250" width="110" height="80"/><rect x="40" y="250" width="90" height="80"/><rect x="510" y="40" width="96" height="70"/></g>
+      <g><rect x="402" y="232" width="14" height="6" fill="#f4f5f7"/><rect x="386" y="238" width="12" height="5" fill="#5b6676"/></g>
+      <text x="320" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1A33">whole hillside: Zeeshine roofs + Zeeshine fencing</text>
+    </svg>
+    <div>
+      <div class="num">Scene 8 · 82–92%</div>
+      <h2>Pull back to the top</h2>
+      <dl>
+        <dt>Camera</dt><dd>Keeps pulling back and turns to look straight down again, high above the mountain.</dd>
+        <dt>Action</dt><dd>The whole hillside comes into view: the road winding up the mountain, the colourful Zeeshine roofs on every terrace, and the fields fenced with Zeeshine barbed wire. The two trucks are tiny now, still climbing.</dd>
+        <dt>On screen</dt><dd>Nothing. This is the payoff shot: one brand covering the whole region.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- 9 -->
+  <article class="frame">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Camera rising through clouds into blue sky, About Zeeshine section appears">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9be0"/><stop offset="1" stop-color="#e8f2fb"/></linearGradient></defs>
+      <rect width="640" height="360" fill="url(#sk)"/>
+      <g fill="#fff" opacity=".95"><ellipse cx="120" cy="300" rx="150" ry="50"/><ellipse cx="330" cy="320" rx="190" ry="55"/><ellipse cx="560" cy="300" rx="140" ry="48"/></g>
+      <text x="320" y="130" text-anchor="middle" font-weight="900" font-size="34" fill="#E2183D">ZEESHINE</text>
+      <text x="320" y="170" text-anchor="middle" font-weight="900" font-size="26" fill="#0A1A33">Colour that keeps its promise.</text>
+      <text x="320" y="196" text-anchor="middle" font-size="12" fill="#0A1A33">About Zeeshine · then the rest of the page</text>
+    </svg>
+    <div>
+      <div class="num">Scene 9 · 92–100%</div>
+      <h2>Into the sky, on to the page</h2>
+      <dl>
+        <dt>Camera</dt><dd>Rises up through the clouds into clear sky.</dd>
+        <dt>Action</dt><dd>The hillside fades away below the clouds.</dd>
+        <dt>On screen</dt><dd>The "About Zeeshine" block (logo, headline, stats), the same as the current ending. Then the normal page continues: colours, estimator, bulk orders, contact, and the footer truck.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="box">
+    <h2>Phones (80% of visitors)</h2>
+    <ul>
+      <li><b>Side-view scenes (1–3):</b> the camera pulls back so the whole truck fits across a portrait screen. The headline sits above the scene, not over it.</li>
+      <li><b>Top-view scenes (4–8):</b> these suit tall screens well. The road runs down the screen instead of across it, so the truck travels from bottom to top.</li>
+      <li><b>Speed:</b> the mountain is one lightweight landscape model. Houses, fence posts and wire coils are drawn as repeated copies. The same quality levels and battery saving as the current site apply.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>New 3D assets needed (from your artists)</h2>
+    <table>
+      <tr><th>Asset</th><th>What it needs</th></tr>
+      <tr><td>Plant with roller door</td><td>The existing plant model plus a separate roller-shutter part that can roll up. The inside bay should be visible when it's open.</td></tr>
+      <tr><td>Sheet truck: logo on the roof</td><td>The current truck with the Zeeshine logo added to the top of the container, for the top-down shots, and the longer container from the footer truck.</td></tr>
+      <tr><td>Barbed-wire truck</td><td>A flatbed with a blue cab, about 6 to 8 barbed-wire coils with Zeeshine tags, the logo on the cab roof, and the same naming rules as the brief (wheels named for spinning).</td></tr>
+      <tr><td>Mountain + hill road</td><td>One terrain model of a hill, with a road winding around it, terraces, and spots marked for houses and fence lines. Cheap enough for phones.</td></tr>
+      <tr><td>Fence kit</td><td>A barbed-wire fence post plus wire section that can repeat along a path, and a small Zeeshine tag.</td></tr>
+      <tr><td>Village roof states</td><td>The existing houses, each with an old rusty roof and a Zeeshine roof (colour set by code) with a logo seen from above.</td></tr>
+    </table>
+  </section>
+
+  <section class="note">
+    <b>Questions for you before we build:</b>
+    <ol style="margin:8px 0 0;padding-left:20px">
+      <li><b>Region:</b> the plant address on the site is Kaladhungi, <b>Uttarakhand</b> (Kumaon foothills), not Uttar Pradesh. Should the scenery be Kumaon hills (pine and terraced fields), or something else?</li>
+      <li><b>Text during the story:</b> none at all, like now, or the two optional one-liners in scenes 5 and 6?</li>
+      <li><b>Speed readout:</b> include the small "KM/H" counter from unitedcarriers.com, or leave it out?</li>
+      <li><b>Products:</b> barbed wire only on the second truck and fences, or also chainlink fencing and concertina wire?</li>
+      <li><b>Models:</b> should your artists make the new assets in the table, or should I build first versions in code so you can see the whole flow sooner?</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
