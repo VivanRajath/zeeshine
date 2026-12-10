@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { LOGO } from '@/lib/content';
-import { Arrow } from './Icons';
+import { COLOURS, FEATURES, LOGO, WIRE } from '@/lib/content';
+import { Arrow, FeatureIcon } from './Icons';
 import Loader from './Loader';
 
 function hasWebGL() {
@@ -63,6 +63,8 @@ export default function Story() {
 
       <section id="story" ref={storyRef} aria-label="From our plant to your roof">
         <div className="stage" ref={stageRef}>
+          {/* giant faint words that slide behind the truck (under the transparent 3D canvas) */}
+          <div className="uc-back" aria-hidden="true"><div className="uc-giant" data-giant>Our colours</div></div>
           <canvas id="gl" ref={canvasRef} aria-hidden="true" />
           <div className="stage-ui">
             <div className="ov hero-ov" data-hero>
@@ -82,16 +84,64 @@ export default function Story() {
               <div className="scroll-cue"><b />Scroll to follow a delivery</div>
             </div>
 
+            <div className="uc-kmh" data-kmh aria-hidden="true"><b>0</b> km/h</div>
+
+            {/* the dark panel the truck drives along in the side view; its cards slide past */}
+            <div className="uc-panel" data-panel>
+              <div className="uc-track" data-track>
+                <div className="uc-intro">
+                  <span className="eyebrow">Four signature colours</span>
+                  <h2>Four colours, <em>every</em> season.</h2>
+                  <p>Every Zeeshine sheet carries a coating made to hold its colour through sun, rain and years of weather.</p>
+                </div>
+                {COLOURS.map((c, i) => (
+                  <article className="uc-card" key={c.name}>
+                    <i style={{ background: `repeating-linear-gradient(90deg, ${c.d} 0 6px, ${c.l} 6px 9px, ${c.sheet || c.c} 9px 26px)` }} />
+                    <span className="no">0{i + 1}</span>
+                    <h3>{c.name}</h3>
+                    <small>{c.tags}</small>
+                    <p>{c.text}</p>
+                  </article>
+                ))}
+                <div className="uc-end"><a className="btn btn-red" href="#colours">See every colour <Arrow /></a></div>
+              </div>
+            </div>
+
+            {/* content that sits beside the road in the top view, pinned to points along the road */}
+            <div className="uc-anchors">
+              <div className="uc-side uc-head" data-anchor="head">
+                <span className="eyebrow">Why Zeeshine</span>
+                <h2>Six reasons builders choose Zeeshine.</h2>
+              </div>
+              {FEATURES.map(([t, d, ic], i) => (
+                <div className={'uc-side uc-feat ' + (i % 2 ? 'r' : 'l')} data-anchor={i} key={t}>
+                  <div className="ic"><FeatureIcon name={ic} /></div>
+                  <span className="no">0{i + 1}</span>
+                  <h3>{t}</h3><p>{d}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="ov uc-wire" data-in=".752" data-out=".842">
+              <span className="eyebrow">Also from Zeemium</span>
+              <h2>{WIRE.name}</h2>
+              <p>{WIRE.text}</p>
+              <ul>{WIRE.points.map(([b, t]) => <li key={b}><b>{b}</b><span>{t}</span></li>)}</ul>
+              <a className="btn btn-red" href="#bulk">Ask for a quote <Arrow /></a>
+            </div>
+
+            <div className="uc-stats" data-stats>
+              <div><b>4</b><span>signature colours</span></div>
+              <div><b>100%</b><span>recyclable steel</span></div>
+              <div><b>All-weather</b><span>anti-corrosion coating</span></div>
+              <a className="btn btn-red" href="#bulk">Request a bulk quote <Arrow /></a>
+            </div>
+
             <div className="ov sky-copy" data-in=".955" data-out="9">
               <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="(min-width: 760px) 300px, 58vw" />
               <span className="eyebrow">About Zeeshine</span>
               <h2>Colour that <em>keeps</em><br />its promise.</h2>
               <p>Zeeshine is the colour coated roofing brand of Zeemium Industries, Uttarakhand. We make high-quality metal sheets that are durable, good looking and practical, so every roof we supply serves its owner for the long run.</p>
-              <div className="stats">
-                <div><b>4</b><span>signature colours</span></div>
-                <div><b>100%</b><span>recyclable steel</span></div>
-                <div><b>All-weather</b><span>anti-corrosion coating</span></div>
-              </div>
             </div>
 
           </div>
