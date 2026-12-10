@@ -92,8 +92,8 @@ nav.main a::after { content: ""; position: absolute; left: 0; bottom: 0; height:
 @media (min-width: 960px) { .drawer { display: none } }
 
 /* ---------- 3D story ---------- */
-#story { position: relative; height: 1100vh }
-@media (min-width: 760px) { #story { height: 1400vh } }
+#story { position: relative; height: 1500vh }
+@media (min-width: 760px) { #story { height: 1900vh } }
 #story .anchor { position: absolute; left: 0; bottom: 0; height: 100vh; width: 1px; pointer-events: none }
 /* lvh keeps the canvas size stable while the mobile URL bar shows/hides; the UI layer uses svh so nothing hides under it */
 .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #EEF2F6 }
