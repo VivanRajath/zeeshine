@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { COLOURS, FEATURES, LOGO, WIRE } from '@/lib/content';
+import { COLOURS, FEATURES, LOGO, MAPS_URL, WIRE } from '@/lib/content';
 import { Arrow, FeatureIcon } from './Icons';
 import Loader from './Loader';
 
@@ -137,7 +137,19 @@ export default function Story() {
               <a className="btn btn-red" href="#bulk">Request a bulk quote <Arrow /></a>
             </div>
 
-            <div className="ov sky-copy" data-in=".955" data-out="9">
+            {/* the plant's real location on the map the camera zooms out to */}
+            <div className="uc-pin" data-pin>
+              <i className="dot" aria-hidden="true" />
+              <div className="card">
+                <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="120px" />
+                <b>Zeeshine plant, Zeemium Industries</b>
+                <span>Kaladhungi, Nainital district, Uttarakhand</span>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Open in Google Maps <Arrow /></a>
+              </div>
+            </div>
+            <small className="uc-credit" data-credit>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</small>
+
+            <div className="ov sky-copy" data-in=".988" data-out="9">
               <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="(min-width: 760px) 300px, 58vw" />
               <span className="eyebrow">About Zeeshine</span>
               <h2>Colour that <em>keeps</em><br />its promise.</h2>
