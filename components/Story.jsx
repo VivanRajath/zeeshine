@@ -39,7 +39,7 @@ export default function Story() {
       fireReady();
     } else {
       // three.js is loaded on demand so the page shell paints first
-      import('@/lib/storyScene').then(({ initStory }) => {
+      import('@/lib/storyScene2').then(({ initStory }) => {
         if (cancelled) return;
         try {
           dispose = initStory({
