@@ -8,10 +8,9 @@ import Motion from '@/components/Motion';
 import MobileBar from '@/components/MobileBar';
 import FooterTruck from '@/components/FooterTruck';
 import { Arrow, FeatureIcon, Mail, Phone, Pin } from '@/components/Icons';
-import { APPS, BULK_SPECS, EMAIL, FEATURES, LOGO, PERKS, PHONE, PHONE_LABEL, REVIEWS, SPECS, STEPS, SWATCH } from '@/lib/content';
+import { ADDRESS, APPS, BULK_SPECS, COMPANY, EMAIL, FEATURES, HIGHLIGHTS, LOGO, PERKS, PHONE, PHONE_LABEL, PRODUCTS, REVIEWS, SHEET_SPECS, SPECS, STEPS, SWATCH, TOLL_FREE, TOLL_FREE_LABEL } from '@/lib/content';
 
 const pad2 = i => String(i + 1).padStart(2, '0');
-const MARQUEE = ['LONG TERM DURABILITY', 'HIGH SECURITY', 'BETTER PROTECTION', 'QUALITY'];
 
 export default function Page() {
   return (
@@ -21,8 +20,57 @@ export default function Page() {
         <Story />
 
         <div className="marquee" aria-hidden="true">
-          <div className="t">{[...MARQUEE, ...MARQUEE].map((w, i) => <span key={i}>{w}</span>)}</div>
+          <div className="t">{[...HIGHLIGHTS, ...HIGHLIGHTS].map((w, i) => <span key={i}>{w}</span>)}</div>
         </div>
+
+        {/* ================= ABOUT THE COMPANY ================= */}
+        <section className="pad company" id="about">
+          <div className="wrap company-grid">
+            <figure className="company-fig reveal">
+              <Image src="/images/products/house.webp" width={1400} height={731} sizes="(min-width: 960px) 50vw, 100vw" alt="A house with a blue Zeeshine roof" />
+              <figcaption><b>Made in India</b>at our plant on Ramnagar Road, Kaladhungi</figcaption>
+            </figure>
+            <div className="company-copy">
+              <span className="eyebrow reveal">About {COMPANY.name}</span>
+              <h2 className="reveal">From a trading house to a <em>modern</em> manufacturer.</h2>
+              {COMPANY.body.map(t => <p className="reveal" key={t.slice(0, 20)}>{t}</p>)}
+              <blockquote className="reveal">{COMPANY.quote}</blockquote>
+              <dl className="company-facts reveal">
+                {COMPANY.facts.map(([b, t]) => <div key={b}><dt>{b}</dt><dd>{t}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PRODUCTS ================= */}
+        <section className="pad products" id="products">
+          <div className="wrap">
+            <div className="sec-head reveal">
+              <div><span className="eyebrow">Our products</span><h2>Six product lines, one plant.</h2></div>
+              <p>Colour coated roofing sheets and everything that finishes the roof, plus chainlink, barbed wire and welded mesh to secure the ground around it.</p>
+            </div>
+            <div className="prod-stack">
+              {PRODUCTS.map((p, i) => (
+                <article className="prod" id={'p-' + p.id} key={p.id} style={{ '--i': i }}>
+                  <figure><Image src={p.img} width={p.w} height={p.h} sizes="(min-width: 960px) 50vw, 100vw" alt={p.name} /></figure>
+                  <div className="prod-body">
+                    <span className="prod-meta"><b>{pad2(i)}</b> / {pad2(PRODUCTS.length - 1)} · {p.group}</span>
+                    <h3>{p.name}</h3>
+                    <p className="tag">{p.tag}</p>
+                    <p>{p.text}</p>
+                    <ul>{p.points.map(t => <li key={t}>{t}</li>)}</ul>
+                    {p.specs && (
+                      <dl className="prod-specs">
+                        {SHEET_SPECS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                      </dl>
+                    )}
+                    <a className="btn btn-red" href="#quote">Ask for a quote <Arrow /></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ================= FEATURES ================= */}
         <section className="pad" id="features">
@@ -140,9 +188,10 @@ export default function Page() {
                 <p>Tell us what you are building. Our team will get back with pricing and availability.</p>
                 <div className="contact-list">
                   <a href="https://maps.google.com/?q=Industrial+Area+Nayagaon,+Ramnagar+Road,+Kaladhungi,+Uttarakhand+263140" target="_blank" rel="noopener noreferrer">
-                    <Pin /><div><small>Plant</small>Industrial Area Nayagaon, Ramnagar Road, Kaladhungi, Uttarakhand 263140</div>
+                    <Pin /><div><small>Plant</small>{ADDRESS}</div>
                   </a>
                   <a href={`tel:${PHONE}`}><Phone /><div><small>Phone</small>{PHONE_LABEL}</div></a>
+                  <a href={`tel:${TOLL_FREE}`}><Phone /><div><small>Toll free</small>{TOLL_FREE_LABEL}</div></a>
                   <a href={`mailto:${EMAIL}`}><Mail /><div><small>Email</small>{EMAIL}</div></a>
                 </div>
               </div>
@@ -157,9 +206,10 @@ export default function Page() {
           <div className="foot">
             <div>
               <p>Zeeshine colour coated sheets by Zeemium Industries, made for customer satisfaction through high quality products.</p>
+              <address>{ADDRESS}<br />Toll free <a href={`tel:${TOLL_FREE}`}>{TOLL_FREE_LABEL}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></address>
             </div>
-            <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#colours">Colours</a></li><li><a href="#features">Why Zeeshine</a></li><li><a href="#applications">Applications</a></li></ul></div>
-            <div><h4>Products</h4><ul><li><a href="#colours">Colour Coated Roofing Sheets</a></li><li><a href="#quote">Chainlink Fencing</a></li><li><a href="#quote">Barbed Wire</a></li><li><a href="#quote">Concertina Wire</a></li></ul></div>
+            <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#products">Products</a></li><li><a href="#colours">Colours</a></li><li><a href="#features">Why Zeeshine</a></li><li><a href="#applications">Applications</a></li></ul></div>
+            <div><h4>Products</h4><ul>{PRODUCTS.map(p => <li key={p.id}><a href={'#p-' + p.id}>{p.name}</a></li>)}</ul></div>
             <div><h4>Company</h4><ul><li><a href="#bulk">Bulk orders</a></li><li><a href="#quote">Installation</a></li><li><a href="#quote">Become a Partner</a></li><li><a href="#quote">Contact</a></li></ul></div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { COLOURS, FEATURES, LOGO, MAPS_URL } from '@/lib/content';
+import { COLOURS, FEATURES, LOGO, MAPS_URL, PRODUCTS } from '@/lib/content';
 import { Arrow, FeatureIcon } from './Icons';
 import Loader from './Loader';
 
@@ -120,6 +120,19 @@ export default function Story() {
                   <h3>{t}</h3><p>{d}</p>
                 </div>
               ))}
+              {/* then the products, further down the same road */}
+              <div className="uc-side uc-head" data-anchor="phead">
+                <span className="eyebrow">What we make</span>
+                <h2>Roofing and fencing, <em>one</em> maker.</h2>
+              </div>
+              {PRODUCTS.map((p, i) => (
+                <a className={'uc-side uc-prod ' + (i % 2 ? 'r' : 'l')} data-anchor={'p' + i} key={p.id} href={'#p-' + p.id}>
+                  <Image src={p.img} alt={p.name} width={p.w} height={p.h} sizes="(min-width: 760px) 360px, 52vw" />
+                  <span className="grp">{p.group} · 0{i + 1}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.tag}</p>
+                </a>
+              ))}
             </div>
 
             <div className="uc-stats" data-stats>
@@ -150,7 +163,6 @@ export default function Story() {
 
           </div>
         </div>
-        <span className="anchor" id="about" />
       </section>
     </>
   );
