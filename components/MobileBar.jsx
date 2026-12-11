@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { PHONE } from '@/lib/content';
 import { Arrow, Phone } from './Icons';
 
-/** Sticky call / quote bar for phones. Appears after the 3D story, hides at the quote form. */
+/** Sticky call / quote bar for phones (and a quote tab on desktop). Appears after the 3D story, hides at the quote form. */
 export default function MobileBar() {
   const [show, setShow] = useState(false);
 
@@ -25,9 +25,13 @@ export default function MobileBar() {
   }, []);
 
   return (
-    <div className={`mbar${show ? ' show' : ''}`} aria-hidden={!show} inert={!show}>
-      <a className="btn call" href={`tel:${PHONE}`}><Phone size={18} /> Call</a>
-      <a className="btn btn-red" href="#bulk">Get a bulk quote <Arrow /></a>
-    </div>
+    <>
+      <div className={`mbar${show ? ' show' : ''}`} aria-hidden={!show} inert={!show}>
+        <a className="btn call" href={`tel:${PHONE}`}><Phone size={18} /> Call</a>
+        <a className="btn btn-red" href="#bulk">Get a bulk quote <Arrow /></a>
+      </div>
+      {/* desktop: a tab on the right edge, like the phone bar it shows after the story */}
+      <a className={`sidetab${show ? ' show' : ''}`} href="#quote" aria-hidden={!show} tabIndex={show ? 0 : -1}>Get a quote</a>
+    </>
   );
 }

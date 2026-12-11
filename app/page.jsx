@@ -2,15 +2,20 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Story from '@/components/Story';
 import Colours from '@/components/Colours';
-import Estimator from '@/components/Estimator';
+import ProductShowcase from '@/components/ProductShowcase';
+import Uses from '@/components/Uses';
+import BulkSteps from '@/components/BulkSteps';
+import Reviews from '@/components/Reviews';
 import QuoteForm from '@/components/QuoteForm';
 import Motion from '@/components/Motion';
 import MobileBar from '@/components/MobileBar';
 import FooterTruck from '@/components/FooterTruck';
-import { Arrow, FeatureIcon, Mail, Phone, Pin } from '@/components/Icons';
-import { ADDRESS, APPS, BULK_SPECS, COMPANY, EMAIL, FEATURES, HIGHLIGHTS, LOGO, PERKS, PHONE, PHONE_LABEL, PRODUCTS, REVIEWS, SHEET_SPECS, SPECS, STEPS, SWATCH, TOLL_FREE, TOLL_FREE_LABEL } from '@/lib/content';
+import { Arrow, Mail, Phone, Pin } from '@/components/Icons';
+import { ADDRESS, COMPANY, EMAIL, FAQS, HIGHLIGHTS, MAPS_URL, PHONE, PHONE_LABEL, PRODUCTS, SPECS, STATS, TOLL_FREE, TOLL_FREE_LABEL, USES, USES_MORE } from '@/lib/content';
 
-const pad2 = i => String(i + 1).padStart(2, '0');
+// where each "up close" pin sits on the red sheet photo (% of the photo box)
+const PINS = [[33, 31], [51, 41], [21, 72], [83, 57]];
+const LIT = 'Zeemium Industries began as a trading business and moved into manufacturing to keep pace with a growing market. From our plant on Ramnagar Road, Kaladhungi, we make Zeeshine colour coated roofing sheets, and the chainlink, barbed wire and welded mesh that secure the ground around them. Every sheet is built for the Kumaon weather: heavy rain, strong sun and years of wind.';
 
 export default function Page() {
   return (
@@ -19,179 +24,127 @@ export default function Page() {
       <main id="top">
         <Story />
 
-        <div className="marquee" aria-hidden="true">
-          <div className="t">{[...HIGHLIGHTS, ...HIGHLIGHTS].map((w, i) => <span key={i}>{w}</span>)}</div>
-        </div>
-
-        {/* ================= ABOUT THE COMPANY ================= */}
-        <section className="pad company" id="about">
-          <div className="wrap company-grid">
-            <figure className="company-fig reveal">
-              <Image src="/images/products/house.webp" width={1400} height={731} sizes="(min-width: 960px) 50vw, 100vw" alt="A house with a blue Zeeshine roof" />
-              <figcaption><b>Made in India</b>at our plant on Ramnagar Road, Kaladhungi</figcaption>
-            </figure>
-            <div className="company-copy">
-              <span className="eyebrow reveal">About {COMPANY.name}</span>
-              <h2 className="reveal">From a trading house to a <em>modern</em> manufacturer.</h2>
-              {COMPANY.body.map(t => <p className="reveal" key={t.slice(0, 20)}>{t}</p>)}
-              <blockquote className="reveal">{COMPANY.quote}</blockquote>
-              <dl className="company-facts reveal">
-                {COMPANY.facts.map(([b, t]) => <div key={b}><dt>{b}</dt><dd>{t}</dd></div>)}
+        {/* ================= INTRO ================= */}
+        <section className="intro" id="about">
+          <div className="wrap intro-grid">
+            <div className="intro-copy">
+              <h2 className="brandline">High quality,<br />higher life.</h2>
+              <p className="lit" data-lit>{LIT}</p>
+              <dl className="stats">
+                {STATS.map(([n, u, t]) => (
+                  <div key={t}><dt><span data-count={n}>{n}</span>{u && <small>{u.trim()}</small>}</dt><dd>{t}</dd></div>
+                ))}
               </dl>
+            </div>
+            <div className="intro-collage">
+              <figure className="ic-main"><Image src="/images/products/profile.webp" width={762} height={837} sizes="(min-width: 960px) 34vw, 80vw" alt="A hill home with a green Zeeshine hi-rib roof" /></figure>
+              <figure className="ic-float"><Image src="/images/products/curved.webp" width={900} height={724} sizes="(min-width: 960px) 20vw, 50vw" alt="A warehouse with a curved Zeeshine roof" /></figure>
+              <p className="ic-note">{COMPANY.name}<br />Kaladhungi, Uttarakhand. Made in India.</p>
             </div>
           </div>
         </section>
 
         {/* ================= PRODUCTS ================= */}
-        <section className="pad products" id="products">
+        <section className="dark ribbed" id="products">
           <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Our products</span><h2>Six product lines, one plant.</h2></div>
-              <p>Colour coated roofing sheets and everything that finishes the roof, plus chainlink, barbed wire and welded mesh to secure the ground around it.</p>
-            </div>
-            <div className="prod-stack">
-              {PRODUCTS.map((p, i) => (
-                <article className="prod" id={'p-' + p.id} key={p.id} style={{ '--i': i }}>
-                  <figure><Image src={p.img} width={p.w} height={p.h} sizes="(min-width: 960px) 50vw, 100vw" alt={p.name} /></figure>
-                  <div className="prod-body">
-                    <span className="prod-meta"><b>{pad2(i)}</b> / {pad2(PRODUCTS.length - 1)} · {p.group}</span>
-                    <h3>{p.name}</h3>
-                    <p className="tag">{p.tag}</p>
-                    <p>{p.text}</p>
-                    <ul>{p.points.map(t => <li key={t}>{t}</li>)}</ul>
-                    {p.specs && (
-                      <dl className="prod-specs">
-                        {SHEET_SPECS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-                      </dl>
-                    )}
-                    <a className="btn btn-red" href="#quote">Ask for a quote <Arrow /></a>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <header className="dhead">
+              <h2>A product for every roof and boundary.</h2>
+              <p>Colour coated sheets and everything that finishes the roof, plus chainlink, barbed wire and welded mesh to secure the ground around it.</p>
+            </header>
+            <ProductShowcase />
           </div>
         </section>
 
-        {/* ================= FEATURES ================= */}
-        <section className="pad" id="features">
+        {/* ================= UP CLOSE ================= */}
+        <section className="closeup" id="closer">
           <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Standout features</span><h2>Six reasons builders choose Zeeshine.</h2></div>
-              <p>Low maintenance, recyclable materials and coatings that hold up in harsh weather. A dependable, sustainable roof for homes, factories and farms.</p>
-            </div>
-            <div className="feat-grid">
-              {FEATURES.map(([t, d, ic], i) => (
-                <div className="feat reveal" key={t}>
-                  <span className="no">{pad2(i)}</span>
-                  <div className="ic"><FeatureIcon name={ic} /></div>
-                  <h3>{t}</h3><p>{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= CLOSE-UP ================= */}
-        <section className="pad" id="closer">
-          <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Look closer</span><h2>Every detail, built in.</h2></div>
-              <p>From the printed protective film to the overlap joint, each Zeeshine sheet is made to go up fast and stay put.</p>
-            </div>
-            <div className="closer">
-              <figure className="reveal">
-                <Image src="/images/sheet-closeup.jpg" width={1600} height={904} sizes="(min-width: 960px) 60vw, 100vw"
-                  alt="Zeeshine red roofing sheet shown from the front, at an angle, from below, as a printed close-up, in cross-section and at the overlap joint" />
+            <header className="lhead">
+              <h2>Every detail, built in.</h2>
+              <p>The hi-rib Zeeshine sheet, as it leaves our plant: printed film on top, a coat on both sides, and ribs that lock into the next sheet.</p>
+            </header>
+            <div className="cu">
+              <figure className="cu-fig">
+                <Image src="/images/products/sheet-red.webp" width={900} height={1600} sizes="(min-width: 960px) 30vw, 70vw" alt="A red Zeeshine hi-rib sheet with its printed protective film" />
+                {PINS.map(([x, y], i) => <span className="cu-pin" key={i} style={{ left: x + '%', top: y + '%' }} aria-hidden="true">{i + 1}</span>)}
               </figure>
-              <div className="specs">
-                {SPECS.map(([k, t, d]) => <div className="spec reveal" key={k}><b>{k}</b><h3>{t}</h3><p>{d}</p></div>)}
-              </div>
+              <ol className="cu-list">
+                {SPECS.map(([k, t, d]) => <li key={k}><h3>{t}</h3><p>{d}</p></li>)}
+              </ol>
             </div>
+            <ul className="hl-list" aria-label="Product highlights">{HIGHLIGHTS.map(h => <li key={h}>{h}</li>)}</ul>
           </div>
         </section>
 
         {/* ================= COLOURS ================= */}
         <Colours />
 
+        {/* ================= WHERE IT GOES ================= */}
+        <section className="pad" id="applications">
+          <div className="wrap">
+            <header className="lhead">
+              <h2>Built for the roofs of Uttarakhand.</h2>
+              <p>{USES_MORE}</p>
+            </header>
+            <Uses />
+          </div>
+        </section>
+
         {/* ================= BULK ORDERS ================= */}
-        <section className="pad" id="bulk">
+        <section className="pad steel" id="bulk">
           <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Bulk orders</span><h2>Built for big orders.</h2></div>
-              <p>Contractors, dealers and project owners order Zeeshine by the truckload. Here is what goes into every bundle, and a quick way to size your order.</p>
-            </div>
-            <div className="bulk">
-              <div>
-                <div className="specgrid">
-                  {BULK_SPECS.map(([k, v, s]) => (
-                    <div className="sbox reveal" key={k}><small><i />{k}</small><div><b>{v}</b><span>{s}</span></div></div>
-                  ))}
-                </div>
-                <div className="perkline reveal">{PERKS.map(p => <span key={p}>{p}</span>)}</div>
-              </div>
-              <Estimator />
-            </div>
-            <div className="steps">
-              {STEPS.map(([t, d], i) => <div className="step reveal" key={t}><span className="k">{pad2(i)}</span><h4>{t}</h4><p>{d}</p></div>)}
-            </div>
+            <header className="lhead">
+              <h2>Ordering in bulk, step by step.</h2>
+              <p>Contractors, dealers and project owners order Zeeshine by the truckload. Here is how an order goes from your site plan to your site.</p>
+            </header>
+            <BulkSteps />
           </div>
         </section>
 
-        {/* ================= APPLICATIONS ================= */}
-        <section className="pad" id="applications" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Versatile applications</span><h2>One sheet. Every kind of roof.</h2></div>
-              <p>All-weather sheets that perform in any climate, from family homes to shipping containers.</p>
-            </div>
-            <div className="apps">
-              {APPS.map(([t, d], i) => (
-                <a className="app reveal" href="#quote" key={t}>
-                  <span className="n">{pad2(i)}</span><h3>{t}</h3><p>{d}</p><span className="arr"><Arrow /></span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= TESTIMONIALS ================= */}
+        {/* ================= REVIEWS ================= */}
         <section className="pad" id="reviews">
           <div className="wrap">
-            <div className="sec-head reveal">
-              <div><span className="eyebrow">Testimonials</span><h2>Roofs our customers talk about.</h2></div>
-              <p>Homeowners, farmers, factory owners and contractors across Uttarakhand on what changed after a Zeeshine roof went up.</p>
-            </div>
-            <div className="tgrid">
-              {REVIEWS.map(r => (
-                <figure className={`tcard reveal${r.big ? ' big' : ''}`} key={r.name}>
-                  <div className="stars" aria-label={`${r.stars} out of 5`}>{'★'.repeat(r.stars) + '☆'.repeat(5 - r.stars)}</div>
-                  <blockquote>“{r.q}”</blockquote>
-                  <figcaption className="who">
-                    <span className="av" style={{ background: r.av, color: r.avInk ? 'var(--ink)' : undefined }}>{r.i}</span>
-                    <div><b>{r.name}</b><small>{r.role}</small></div>
-                    <span className="roofchip"><i style={{ background: SWATCH[r.roof] }} />{r.roof}</span>
-                  </figcaption>
-                </figure>
+            <header className="lhead center"><h2>Roofs our customers talk about.</h2></header>
+            <Reviews />
+          </div>
+        </section>
+
+        {/* ================= SPLIT CALLS TO ACTION ================= */}
+        <section className="split" aria-label="Work with us">
+          <a className="split-b navy" href="#quote">
+            <h2>Become a Zeeshine dealer</h2>
+            <p>Stock Zeeshine sheets and fencing with dealer pricing and steady supply from Kaladhungi.</p>
+            <span className="btn btn-white">Talk to our team <Arrow /></span>
+          </a>
+          <a className="split-b red" href="#quote">
+            <h2>Get a bulk quote</h2>
+            <p>Send your roof size, sheet length, colour and site location. We reply with pricing and delivery.</p>
+            <span className="btn btn-white">Request a quote <Arrow /></span>
+          </a>
+        </section>
+
+        {/* ================= FAQ ================= */}
+        <section className="pad" id="faq">
+          <div className="wrap faq-grid">
+            <header className="lhead"><h2>Questions we hear often.</h2><p>Can&rsquo;t find your answer? Call us toll free on <a href={`tel:${TOLL_FREE}`}>{TOLL_FREE_LABEL}</a>.</p></header>
+            <div className="faq">
+              {FAQS.map(([q, a], i) => (
+                <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
               ))}
             </div>
-            <div className="swipe-hint" aria-hidden="true">Swipe for more <Arrow /></div>
           </div>
         </section>
 
         {/* ================= QUOTE ================= */}
         <section className="pad" id="quote">
           <div className="wrap">
-            <div className="quote reveal">
+            <div className="quote">
               <div>
-                <span className="eyebrow">Bulk orders</span>
                 <h2>Get a quote for your next roof.</h2>
                 <p>Tell us what you are building. Our team will get back with pricing and availability.</p>
                 <div className="contact-list">
-                  <a href="https://maps.google.com/?q=Industrial+Area+Nayagaon,+Ramnagar+Road,+Kaladhungi,+Uttarakhand+263140" target="_blank" rel="noopener noreferrer">
-                    <Pin /><div><small>Plant</small>{ADDRESS}</div>
-                  </a>
-                  <a href={`tel:${PHONE}`}><Phone /><div><small>Phone</small>{PHONE_LABEL}</div></a>
+                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer"><Pin /><div><small>Plant</small>{ADDRESS}</div></a>
                   <a href={`tel:${TOLL_FREE}`}><Phone /><div><small>Toll free</small>{TOLL_FREE_LABEL}</div></a>
+                  <a href={`tel:${PHONE}`}><Phone /><div><small>Phone</small>{PHONE_LABEL}</div></a>
                   <a href={`mailto:${EMAIL}`}><Mail /><div><small>Email</small>{EMAIL}</div></a>
                 </div>
               </div>
@@ -202,20 +155,30 @@ export default function Page() {
       </main>
 
       <footer>
+        <FooterTruck />
+        <div className="ticker" aria-hidden="true">
+          <div className="t">{[...USES, ...USES].map((u, i) => <span key={i}>{u.t}</span>)}</div>
+        </div>
         <div className="wrap">
           <div className="foot">
-            <div>
-              <p>Zeeshine colour coated sheets by Zeemium Industries, made for customer satisfaction through high quality products.</p>
-              <address>{ADDRESS}<br />Toll free <a href={`tel:${TOLL_FREE}`}>{TOLL_FREE_LABEL}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></address>
+            <div className="foot-brand">
+              <Image src="/images/zeeshine-logo-color.webp" width={1000} height={396} alt="Zeeshine" sizes="200px" />
+              <address>{ADDRESS}</address>
+              <p><a href={`tel:${TOLL_FREE}`}>Toll free {TOLL_FREE_LABEL}</a><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             </div>
-            <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#products">Products</a></li><li><a href="#colours">Colours</a></li><li><a href="#features">Why Zeeshine</a></li><li><a href="#applications">Applications</a></li></ul></div>
-            <div><h4>Products</h4><ul>{PRODUCTS.map(p => <li key={p.id}><a href={'#p-' + p.id}>{p.name}</a></li>)}</ul></div>
-            <div><h4>Company</h4><ul><li><a href="#bulk">Bulk orders</a></li><li><a href="#quote">Installation</a></li><li><a href="#quote">Become a Partner</a></li><li><a href="#quote">Contact</a></li></ul></div>
+            <nav className="foot-col" aria-label="Products"><h4>Products</h4><ul>{PRODUCTS.map(p => <li key={p.id}><a href={'#p-' + p.id}>{p.name}</a></li>)}</ul></nav>
+            <nav className="foot-col" aria-label="Explore"><h4>Explore</h4><ul>
+              <li><a href="#about">About us</a></li><li><a href="#colours">Colours</a></li><li><a href="#applications">Applications</a></li>
+              <li><a href="#bulk">Bulk orders</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Contact</a></li>
+            </ul></nav>
+            <a className="foot-map" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              <Image src="/images/map-footer.webp" width={1000} height={643} sizes="(min-width: 960px) 360px, 100vw" alt="Map of the Zeeshine plant near Kaladhungi" />
+              <i className="foot-pin" aria-hidden="true" />
+              <span>Open in Google Maps <Arrow /></span>
+              <small>Map data &copy; OpenStreetMap contributors</small>
+            </a>
           </div>
-        </div>
-        <FooterTruck />
-        <div className="wrap">
-          <div className="legal"><span>© Zeemium Industries 2026. All rights reserved.</span><span>Terms of use · Privacy policy</span></div>
+          <div className="legal"><span>&copy; Zeemium Industries Private Limited 2026. All rights reserved.</span><span>Proudly made in India</span></div>
         </div>
       </footer>
 

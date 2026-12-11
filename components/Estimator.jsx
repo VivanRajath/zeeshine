@@ -21,8 +21,8 @@ export default function Estimator() {
   };
 
   return (
-    <div className="est reveal" id="est">
-      <div><span className="eyebrow" style={{ color: '#fff' }}>Quick estimate</span><h3>How many sheets do you need?</h3></div>
+    <div className="est" id="est">
+      <h3>How many sheets do you need?</h3>
       <div>
         <label className="lbl" htmlFor="area">Roof area <output htmlFor="area">{fmt(area)} sq ft</output></label>
         <input type="range" id="area" min={MIN} max={MAX} step={100} value={area} onChange={e => setArea(+e.target.value)}

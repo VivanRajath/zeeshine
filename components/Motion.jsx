@@ -40,6 +40,20 @@ export default function Motion() {
 
       ctx = gsap.context(() => {
         reveals.forEach(r => gsap.to(r, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } }));
+        // the intro paragraph lights up word by word as it scrolls through the screen
+        document.querySelectorAll('[data-lit]').forEach(el => {
+          if (!el.dataset.split) {
+            el.dataset.split = '1';
+            el.innerHTML = el.textContent.split(/(\s+)/).map(w => (/\S/.test(w) ? `<span class="w">${w}</span>` : w)).join('');
+          }
+          gsap.fromTo(el.querySelectorAll('.w'), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } });
+        });
+        // counters count up once, when they come into view
+        document.querySelectorAll('[data-count]').forEach(el => {
+          const n = +el.dataset.count, o = { v: 0 };
+          el.textContent = '0';
+          gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true }, onUpdate: () => { el.textContent = Math.round(o.v); } });
+        });
       });
       document.fonts?.ready.then(() => !cancelled && ScrollTrigger.refresh());
     })();
