@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { COLOURS, FEATURES, LOGO, MAPS_URL, WIRE } from '@/lib/content';
+import { COLOURS, FEATURES, LOGO, MAPS_URL } from '@/lib/content';
 import { Arrow, FeatureIcon } from './Icons';
 import Loader from './Loader';
 
@@ -122,14 +122,6 @@ export default function Story() {
               ))}
             </div>
 
-            <div className="ov uc-wire" data-in=".752" data-out=".842">
-              <span className="eyebrow">Also from Zeemium</span>
-              <h2>{WIRE.name}</h2>
-              <p>{WIRE.text}</p>
-              <ul>{WIRE.points.map(([b, t]) => <li key={b}><b>{b}</b><span>{t}</span></li>)}</ul>
-              <a className="btn btn-red" href="#bulk">Ask for a quote <Arrow /></a>
-            </div>
-
             <div className="uc-stats" data-stats>
               <div><b>4</b><span>signature colours</span></div>
               <div><b>100%</b><span>recyclable steel</span></div>
@@ -149,7 +141,7 @@ export default function Story() {
             </div>
             <small className="uc-credit" data-credit>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</small>
 
-            <div className="ov sky-copy" data-in=".988" data-out="9">
+            <div className="ov sky-copy" data-in=".85" data-out="9">
               <Image src={LOGO} alt="Zeeshine" width={900} height={356} sizes="(min-width: 760px) 300px, 58vw" />
               <span className="eyebrow">About Zeeshine</span>
               <h2>Colour that <em>keeps</em><br />its promise.</h2>
